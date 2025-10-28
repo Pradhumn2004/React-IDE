@@ -74,7 +74,7 @@ export default function App() {
   return (
     <div className={`app-root${theme === 'light' ? ' light' : ''}`}>
       <div className="topbar">
-        <h1>ChiperStudio</h1>
+  <h1>CipherSchools</h1>
         <div style={{display:'flex',alignItems:'center',gap:12}}>
           <button className="theme-switcher" onClick={toggleTheme} title="Switch theme">
             {theme === 'dark' ? '🌙' : '☀️'}
