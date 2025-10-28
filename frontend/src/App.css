@@ -1,0 +1,137 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --font-main: 'Poppins', Inter, system-ui, sans-serif;
+  --color-bg-dark: #0b0f14;
+  --color-bg-light: #f7f7fa;
+  --color-panel-dark: #181c23;
+  --color-panel-light: #fff;
+  --color-accent: #7c5cff;
+  --color-muted: #9aa4b2;
+  --color-text-dark: #e6eef6;
+  --color-text-light: #23272f;
+  --shadow: 0 2px 16px 0 rgba(0,0,0,0.08);
+  --transition: 0.2s cubic-bezier(.4,0,.2,1);
+}
+
+
+.app-root {
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-dark);
+  color: var(--color-text-dark);
+  font-family: var(--font-main);
+  transition: background var(--transition), color var(--transition);
+  box-sizing: border-box;
+}
+
+.app-root.light {
+  background: var(--color-bg-light);
+  color: var(--color-text-light);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  min-height: 64px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: var(--color-panel-dark);
+  box-shadow: var(--shadow);
+  font-size: 1.2rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-root.light .topbar {
+  background: var(--color-panel-light);
+  border-bottom: 1px solid #ececec;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.theme-switcher {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 1.3rem;
+  cursor: pointer;
+  margin-left: 16px;
+  transition: color var(--transition);
+}
+.theme-switcher:focus {
+  outline: 2px solid var(--color-accent);
+}
+
+.workspace {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100vw;
+  height: calc(100vh - 64px);
+  gap: 0;
+}
+
+.explorer {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  background: linear-gradient(180deg,#181c23 0%, #23283a 100%);
+  padding: 24px 16px 16px 16px;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  align-items: stretch;
+  justify-content: flex-start;
+  transition: background var(--transition);
+}
+.app-root.light .explorer {
+  background: linear-gradient(180deg,#fff 0%, #f7f7fa 100%);
+  border-right: 1px solid #ececec;
+}
+
+.editor-area {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-panel-dark);
+  transition: background var(--transition);
+  min-width: 0;
+  min-height: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: 100%;
+  box-sizing: border-box;
+}
+.app-root.light .editor-area {
+  background: var(--color-panel-light);
+}
+.app-root.light .editor-area {
+  background: var(--color-panel-light);
+}
+
+.empty {
+  padding: 32px;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  text-align: center;
+}
